@@ -1,0 +1,30 @@
+# Builds Pip.exe on GitHub's Windows machines and attaches it to a release.
+# Trigger: push a tag like v1.0.0  (git tag v1.0.0 && git push origin v1.0.0)
+name: Build Pip.exe
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+      - run: pyinstaller --noconfirm --onefile --windowed --name Pip --add-data "spritesheet.png;." --add-data "pet.json;." pip_pet.pyw
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pip-exe
+          path: dist/Pip.exe
+      - if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Pip.exe

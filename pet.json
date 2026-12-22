@@ -1,0 +1,16 @@
+{
+  "name": "Pip",
+  "description": "A golden hamster in a teal quest cape who checks every corner before the party moves on.",
+  "spritesheet": "spritesheet.png",
+  "cellWidth": 192,
+  "cellHeight": 208,
+  "scale": 0.6,
+  "animations": {
+    "idle": 0, "running-right": 1, "running-left": 2, "waving": 3, "jumping": 4,
+    "failed": 5, "waiting": 6, "running": 7, "review": 8
+  },
+  "frameMs": {
+    "idle": 260, "running-right": 90, "running-left": 90, "waving": 170, "jumping": 140,
+    "failed": 160, "waiting": 180, "running": 120, "review": 190
+  }
+}
