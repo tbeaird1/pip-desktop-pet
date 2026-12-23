@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt pyinstaller
-      - run: pyinstaller --noconfirm --onefile --windowed --name Pip --add-data "spritesheet.png;." --add-data "pet.json;." pip_pet.pyw
+      - run: pyinstaller --noconfirm --onefile --windowed --name Pip --icon assets/icon.ico --add-data "spritesheet.png;." --add-data "pet.json;." pip_pet.pyw
       - uses: actions/upload-artifact@v4
         with:
           name: Pip-exe
